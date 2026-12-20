@@ -8,7 +8,9 @@
 
 Twelve accessible React components built from scratch with **React, Next.js, TypeScript and Tailwind CSS**. There's no UI library underneath. Every component follows the WAI-ARIA patterns, works with the keyboard alone, supports dark mode and has behaviour tests.
 
-![Preview](docs/preview-light.png)
+**[Live demo →](https://react-ui-kit-snowy.vercel.app)**
+
+[![Preview](docs/preview-light.png)](https://react-ui-kit-snowy.vercel.app)
 
 ## Components
 
