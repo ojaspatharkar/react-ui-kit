@@ -1,69 +1,93 @@
-import Image from "next/image";
+import { ToastProvider } from "@/components/ui";
+import { ComposedExample, Demos } from "./_docs/Demos";
+import { sections } from "./_docs/sections";
+import { ThemeToggle } from "./_docs/ThemeToggle";
+
+const REPO_URL = "https://github.com/ojaspatharkar/react-ui-kit";
+
+const features = [
+  { title: "Accessible", text: "WAI-ARIA patterns, full keyboard support, screen-reader labels." },
+  { title: "Themeable", text: "Every colour is a CSS variable. Dark mode included." },
+  { title: "Typed", text: "Written in TypeScript with exported prop types." },
+  { title: "Tested", text: "Behaviour tests with Vitest and Testing Library, run in CI." },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+    <ToastProvider>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-fg">
+        Skip to content
+      </a>
+
+      <header className="sticky top-0 z-30 border-b border-line bg-bg/80 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+          <a href="#" className="flex items-center gap-2 font-semibold tracking-tight text-fg">
+            <span className="grid size-7 place-items-center rounded-lg bg-accent text-xs font-bold text-accent-fg">UI</span>
+            React UI Kit
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href={REPO_URL}
+              className="hidden h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm text-fg-muted hover:text-fg sm:inline-flex"
+            >
+              <svg viewBox="0 0 16 16" className="size-4" fill="currentColor" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+              </svg>
+              GitHub
+            </a>
+            <ThemeToggle />
+          </div>
         </div>
-      </main>
-    </div>
+      </header>
+
+      <div className="mx-auto max-w-6xl px-6">
+        <section className="grid items-center gap-12 py-16 lg:grid-cols-[1fr_auto] lg:py-24">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">React · Next.js · Tailwind</p>
+            <h1 className="mt-4 max-w-xl text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
+              Accessible components, ready to drop in.
+            </h1>
+            <p className="mt-5 max-w-lg text-base text-fg-muted">
+              Twelve hand-built React components with keyboard support, ARIA patterns, dark mode and tests. No UI
+              library underneath, just React and Tailwind CSS.
+            </p>
+            <dl className="mt-10 grid max-w-xl gap-6 sm:grid-cols-2">
+              {features.map((f) => (
+                <div key={f.title} className="border-l-2 border-accent/40 pl-4">
+                  <dt className="text-sm font-semibold text-fg">{f.title}</dt>
+                  <dd className="mt-1 text-sm text-fg-muted">{f.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <ComposedExample />
+        </section>
+
+        <div className="grid gap-12 border-t border-line py-16 lg:grid-cols-[180px_1fr]">
+          <nav aria-label="Components" className="hidden lg:block">
+            <div className="sticky top-24">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-fg-subtle">Components</p>
+              <ul className="flex flex-col gap-0.5">
+                {sections.map((s) => (
+                  <li key={s.id}>
+                    <a href={`#${s.id}`} className="block rounded-md px-2 py-1 text-sm text-fg-muted hover:bg-muted hover:text-fg">
+                      {s.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </nav>
+          <main id="main" className="min-w-0">
+            <Demos />
+          </main>
+        </div>
+      </div>
+
+      <footer className="border-t border-line py-8 text-center text-sm text-fg-muted">
+        Built by <a href="https://github.com/ojaspatharkar" className="font-medium text-fg hover:text-accent">Ojas Patharkar</a> with
+        React, Next.js and Tailwind CSS.
+      </footer>
+    </ToastProvider>
   );
 }
